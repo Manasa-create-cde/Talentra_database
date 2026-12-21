@@ -14,8 +14,8 @@ CREATE TABLE master.lookup_type (
     updated_by BIGINT,
     CONSTRAINT uq_lookup_type_code UNIQUE (code),
     CONSTRAINT ck_lookup_type_description CHECK (char_length(description) <= 4000),
-    CONSTRAINT fk_lookup_type_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_lookup_type_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT
+    CONSTRAINT fk_lookup_type_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_lookup_type_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 );
 
 CREATE TABLE master.lookup_value (
@@ -28,11 +28,11 @@ CREATE TABLE master.lookup_value (
     created_by BIGINT,
     updated_at TIMESTAMPTZ DEFAULT now(),
     updated_by BIGINT,
-    CONSTRAINT fk_lookup_value_lookup_type_id FOREIGN KEY (lookup_type_id) REFERENCES master.lookup_type.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_lookup_value_lookup_type_id FOREIGN KEY (lookup_type_id) REFERENCES master.lookup_type(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT uq_lookup_value_lookup_type_id_code UNIQUE (lookup_type_id, code),
     CONSTRAINT ck_lookup_value_sort_order CHECK (sort_order >= 0),
-    CONSTRAINT fk_lookup_value_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_lookup_value_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT
+    CONSTRAINT fk_lookup_value_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_lookup_value_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 );
 
 CREATE TABLE master.app_language (
@@ -50,9 +50,9 @@ CREATE TABLE master.app_language (
     CONSTRAINT uq_app_language_code UNIQUE (code),
     CONSTRAINT ck_app_language_english_name CHECK (char_length(english_name) <= 255),
     CONSTRAINT ck_app_language_native_name CHECK (char_length(native_name) <= 255),
-    CONSTRAINT fk_app_language_text_direction_id FOREIGN KEY (text_direction_id) REFERENCES master.lookup_value.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_app_language_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_app_language_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_app_language_text_direction_id FOREIGN KEY (text_direction_id) REFERENCES master.lookup_value(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_app_language_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_app_language_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT ck_app_language_default_ui_supported CHECK (NOT is_default OR is_ui_supported)
 );
 
@@ -65,10 +65,10 @@ CREATE TABLE master.lookup_value_translation (
     created_by BIGINT,
     updated_at TIMESTAMPTZ DEFAULT now(),
     updated_by BIGINT,
-    CONSTRAINT fk_lookup_value_translation_lookup_value_id FOREIGN KEY (lookup_value_id) REFERENCES master.lookup_value.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_lookup_value_translation_app_language_id FOREIGN KEY (app_language_id) REFERENCES master.app_language.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_lookup_value_translation_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_lookup_value_translation_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_lookup_value_translation_lookup_value_id FOREIGN KEY (lookup_value_id) REFERENCES master.lookup_value(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_lookup_value_translation_app_language_id FOREIGN KEY (app_language_id) REFERENCES master.app_language(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_lookup_value_translation_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_lookup_value_translation_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT uq_lookup_value_translation_entity_language UNIQUE (lookup_value_id, app_language_id)
 );
 
@@ -85,8 +85,8 @@ CREATE TABLE master.currency (
     CONSTRAINT uq_currency_code UNIQUE (code),
     CONSTRAINT ck_currency_code_format CHECK (code ~ '^[A-Z]{3}$'),
     CONSTRAINT ck_currency_decimals CHECK (decimals >= 0),
-    CONSTRAINT fk_currency_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_currency_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT
+    CONSTRAINT fk_currency_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_currency_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 );
 
 CREATE TABLE master.country (
@@ -106,9 +106,9 @@ CREATE TABLE master.country (
     CONSTRAINT uq_country_iso3 UNIQUE (iso3),
     CONSTRAINT ck_country_iso3_format CHECK (iso3 ~ '^[A-Z]{3}$'),
     CONSTRAINT ck_country_name CHECK (char_length(name) <= 255),
-    CONSTRAINT fk_country_currency_code FOREIGN KEY (currency_code) REFERENCES master.currency.code ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_country_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_country_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT
+    CONSTRAINT fk_country_currency_code FOREIGN KEY (currency_code) REFERENCES master.currency(code) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_country_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_country_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 );
 
 CREATE TABLE master.country_translation (
@@ -120,10 +120,10 @@ CREATE TABLE master.country_translation (
     created_by BIGINT,
     updated_at TIMESTAMPTZ DEFAULT now(),
     updated_by BIGINT,
-    CONSTRAINT fk_country_translation_country_id FOREIGN KEY (country_id) REFERENCES master.country.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_country_translation_app_language_id FOREIGN KEY (app_language_id) REFERENCES master.app_language.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_country_translation_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_country_translation_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_country_translation_country_id FOREIGN KEY (country_id) REFERENCES master.country(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_country_translation_app_language_id FOREIGN KEY (app_language_id) REFERENCES master.app_language(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_country_translation_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_country_translation_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT uq_country_translation_entity_language UNIQUE (country_id, app_language_id)
 );
 
@@ -137,11 +137,11 @@ CREATE TABLE master.state_region (
     created_by BIGINT,
     updated_at TIMESTAMPTZ DEFAULT now(),
     updated_by BIGINT,
-    CONSTRAINT fk_state_region_country_id FOREIGN KEY (country_id) REFERENCES master.country.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_state_region_country_id FOREIGN KEY (country_id) REFERENCES master.country(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT uq_state_region_country_id_code UNIQUE (country_id, code),
     CONSTRAINT ck_state_region_name CHECK (char_length(name) <= 255),
-    CONSTRAINT fk_state_region_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_state_region_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT
+    CONSTRAINT fk_state_region_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_state_region_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 );
 
 CREATE TABLE master.city (
@@ -157,14 +157,14 @@ CREATE TABLE master.city (
     created_by BIGINT,
     updated_at TIMESTAMPTZ DEFAULT now(),
     updated_by BIGINT,
-    CONSTRAINT fk_city_state_region_id FOREIGN KEY (state_region_id) REFERENCES master.state_region.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_city_state_region_id FOREIGN KEY (state_region_id) REFERENCES master.state_region(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT ck_city_name CHECK (char_length(name) <= 255),
     CONSTRAINT ck_city_latitude CHECK (latitude BETWEEN -90 AND 90),
     CONSTRAINT ck_city_longitude CHECK (longitude BETWEEN -180 AND 180),
-    CONSTRAINT fk_city_geo_source_id FOREIGN KEY (geo_source_id) REFERENCES master.lookup_value.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_city_geo_source_id FOREIGN KEY (geo_source_id) REFERENCES master.lookup_value(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT ck_city_time_zone CHECK (char_length(time_zone) <= 255),
-    CONSTRAINT fk_city_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_city_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_city_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_city_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT ck_city_lat_lon_pair CHECK ((latitude IS NULL AND longitude IS NULL) OR (latitude IS NOT NULL AND longitude IS NOT NULL))
 );
 
@@ -179,10 +179,10 @@ CREATE TABLE master.skill (
     updated_at TIMESTAMPTZ DEFAULT now(),
     updated_by BIGINT,
     CONSTRAINT ck_skill_name CHECK (char_length(name) <= 255),
-    CONSTRAINT fk_skill_category_id FOREIGN KEY (category_id) REFERENCES master.lookup_value.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_skill_parent_skill_id FOREIGN KEY (parent_skill_id) REFERENCES master.skill.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_skill_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_skill_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_skill_category_id FOREIGN KEY (category_id) REFERENCES master.lookup_value(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_skill_parent_skill_id FOREIGN KEY (parent_skill_id) REFERENCES master.skill(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_skill_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_skill_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT ck_skill_not_own_parent CHECK (parent_skill_id IS NULL OR parent_skill_id <> id)
 );
 
@@ -195,10 +195,10 @@ CREATE TABLE master.skill_translation (
     created_by BIGINT,
     updated_at TIMESTAMPTZ DEFAULT now(),
     updated_by BIGINT,
-    CONSTRAINT fk_skill_translation_skill_id FOREIGN KEY (skill_id) REFERENCES master.skill.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_skill_translation_app_language_id FOREIGN KEY (app_language_id) REFERENCES master.app_language.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_skill_translation_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_skill_translation_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_skill_translation_skill_id FOREIGN KEY (skill_id) REFERENCES master.skill(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_skill_translation_app_language_id FOREIGN KEY (app_language_id) REFERENCES master.app_language(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_skill_translation_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_skill_translation_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT uq_skill_translation_entity_language UNIQUE (skill_id, app_language_id)
 );
 
@@ -212,9 +212,9 @@ CREATE TABLE master.qualification (
     updated_at TIMESTAMPTZ DEFAULT now(),
     updated_by BIGINT,
     CONSTRAINT ck_qualification_name CHECK (char_length(name) <= 255),
-    CONSTRAINT fk_qualification_education_level_id FOREIGN KEY (education_level_id) REFERENCES master.lookup_value.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_qualification_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_qualification_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT
+    CONSTRAINT fk_qualification_education_level_id FOREIGN KEY (education_level_id) REFERENCES master.lookup_value(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_qualification_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_qualification_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 );
 
 CREATE TABLE master.industry (
@@ -226,10 +226,10 @@ CREATE TABLE master.industry (
     created_by BIGINT,
     updated_at TIMESTAMPTZ DEFAULT now(),
     updated_by BIGINT,
-    CONSTRAINT fk_industry_parent_industry_id FOREIGN KEY (parent_industry_id) REFERENCES master.industry.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_industry_parent_industry_id FOREIGN KEY (parent_industry_id) REFERENCES master.industry(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT ck_industry_name CHECK (char_length(name) <= 255),
-    CONSTRAINT fk_industry_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_industry_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_industry_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_industry_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT ck_industry_not_own_parent CHECK (parent_industry_id IS NULL OR parent_industry_id <> id)
 );
 
@@ -242,10 +242,10 @@ CREATE TABLE master.job_role (
     created_by BIGINT,
     updated_at TIMESTAMPTZ DEFAULT now(),
     updated_by BIGINT,
-    CONSTRAINT fk_job_role_industry_id FOREIGN KEY (industry_id) REFERENCES master.industry.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_job_role_industry_id FOREIGN KEY (industry_id) REFERENCES master.industry(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT ck_job_role_name CHECK (char_length(name) <= 255),
-    CONSTRAINT fk_job_role_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_job_role_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_job_role_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_job_role_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT uq_job_role_industry_name UNIQUE (industry_id, name)
 );
 
@@ -259,8 +259,8 @@ CREATE TABLE master.ui_label (
     updated_by BIGINT,
     CONSTRAINT uq_ui_label_label_key UNIQUE (label_key),
     CONSTRAINT ck_ui_label_description CHECK (char_length(description) <= 4000),
-    CONSTRAINT fk_ui_label_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_ui_label_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT
+    CONSTRAINT fk_ui_label_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_ui_label_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 );
 
 CREATE TABLE master.ui_label_translation (
@@ -272,11 +272,11 @@ CREATE TABLE master.ui_label_translation (
     created_by BIGINT,
     updated_at TIMESTAMPTZ DEFAULT now(),
     updated_by BIGINT,
-    CONSTRAINT fk_ui_label_translation_ui_label_id FOREIGN KEY (ui_label_id) REFERENCES master.ui_label.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_ui_label_translation_app_language_id FOREIGN KEY (app_language_id) REFERENCES master.app_language.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_ui_label_translation_ui_label_id FOREIGN KEY (ui_label_id) REFERENCES master.ui_label(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_ui_label_translation_app_language_id FOREIGN KEY (app_language_id) REFERENCES master.app_language(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT ck_ui_label_translation_translated_text CHECK (char_length(translated_text) <= 2000),
-    CONSTRAINT fk_ui_label_translation_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
-    CONSTRAINT fk_ui_label_translation_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account.id ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_ui_label_translation_created_by FOREIGN KEY (created_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_ui_label_translation_updated_by FOREIGN KEY (updated_by) REFERENCES administration.user_account(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT uq_ui_label_translation_entity_language UNIQUE (ui_label_id, app_language_id)
 );
 
